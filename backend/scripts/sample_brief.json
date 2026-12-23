@@ -1,0 +1,22 @@
+{
+  "client_name": "Lumen Quarterly",
+  "client_type": "Magazine",
+  "location": "Berlin",
+  "project_label": "Editorial spread",
+  "project_slug": "editorial",
+  "problem": "Lumen Quarterly has outgrown the identity it built for itself. The work is better than the way it looks.",
+  "audience": "Working editorial practitioners in Berlin who are tired of being marketed to",
+  "mood": "Raw",
+  "visual_language": "Oversized typography",
+  "energy": "Quiet → explosive",
+  "era": "1990s",
+  "size_label": "standard",
+  "project_mediums": ["typography", "photography"],
+  "visual_language_medium": "typography",
+  "constraints": [
+    {"slug": "no-gradients", "text": "Flat colour only. No blurs, no glows, no soft shadows."},
+    {"slug": "two-typefaces", "text": "No more than two typefaces, weights included in the count."}
+  ],
+  "deliverables": ["Opening spread", "Two interior spreads", "Cover"],
+  "concept": "Replace the usual polite magazine grid with one oversized headline that breaks the page edge."
+}

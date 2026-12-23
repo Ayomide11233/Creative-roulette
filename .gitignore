@@ -1,0 +1,29 @@
+# node
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+var/
+
+# env & local (secrets never go in git; the .env.example files are the templates)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+coverage/
+.pytest_cache/
+*.dump
+.DS_Store
+.vercel
+
+# personal sample files and review output (kept local)
+backend/out.json
+backend/tests/my_deck.pdf
+backend/tests/my_design.png

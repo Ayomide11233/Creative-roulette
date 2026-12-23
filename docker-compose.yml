@@ -1,0 +1,57 @@
+# Upgrading from the old postgres:16 setup? Your data lives in the volume "pgdata",
+# which version 18 can't open, so it gets a new volume ("pgdata18") and the old one
+# is left untouched. To bring your data across (nothing is deleted):
+#   1. Dump from the old version 16 setup (saved in git at commit 1196e9f):
+#      git show 1196e9f:docker-compose.yml > docker-compose.pg16.yml
+#      docker compose -f docker-compose.pg16.yml up -d db
+#      docker compose -f docker-compose.pg16.yml exec -T db pg_dump -U cbr -Fc cbr > cbr.dump
+#      docker compose -f docker-compose.pg16.yml down
+#   2. Load it into version 18 (this file):
+#      docker compose up -d db
+#      docker compose exec -T db pg_restore -U cbr -d cbr --no-owner < cbr.dump
+#      cd backend && python -m app.db.init_db   (adds any newer tables)
+# When you're happy, the old volume can be removed with: docker volume rm <project>_pgdata
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: cbr
+      POSTGRES_PASSWORD: cbr
+      POSTGRES_DB: cbr
+    # Only reachable from this computer. "5432:5432" would publish it on every network
+    # interface, letting anyone on the network try the default cbr/cbr login.
+    ports: ["127.0.0.1:5432:5432"]
+    # Postgres 18 images keep data under /var/lib/postgresql/18/docker and refuse to
+    # start with a volume at the old /var/lib/postgresql/data path, so mount the parent.
+    volumes: ["pgdata18:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cbr"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgresql+psycopg://cbr:cbr@db:5432/cbr
+      # No JWT_SECRET here on purpose: the API generates a random one on first start and
+      # keeps it in the "secrets" volume. Set JWT_SECRET only to choose your own long value.
+      SECRETS_DIR: /srv/var/secrets
+      CORS_ORIGINS: http://localhost:3000
+      PUBLIC_BASE_URL: http://localhost:8000
+      UPLOAD_DIR: /srv/var/uploads
+      # Ollama running on the host machine
+      AI_ENABLED: "true"
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      OLLAMA_MODEL: llama3.2
+      OLLAMA_VISION_MODEL: gemma3:4b
+    # Only reachable from this computer (the browser and frontend run here too).
+    ports: ["127.0.0.1:8000:8000"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes: ["uploads:/srv/var/uploads", "secrets:/srv/var/secrets"]
+
+volumes:
+  pgdata18:
+  uploads:
+  secrets:

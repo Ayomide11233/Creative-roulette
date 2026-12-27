@@ -1,0 +1,13 @@
+# Only source code goes to Vercel. It installs and builds everything itself.
+.venv/
+node_modules/
+.next/
+coverage/
+tests/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+*.log
+*.pem
+*.key

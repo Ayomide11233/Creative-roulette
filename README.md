@@ -174,6 +174,13 @@ The frontend and backend deploy separately, on purpose.
 `NEXT_PUBLIC_API_BASE` to your API's public URL. Everything public in the browser
 is public — no secret ever goes in a `NEXT_PUBLIC_*` variable.
 
+*Just for yourself?* You can keep the backend on your own computer: set
+`NEXT_PUBLIC_API_BASE=http://localhost:8000/api` on Vercel and add the Vercel
+address to `CORS_ORIGINS` in `backend/.env`. The site then works in your browser
+while your backend runs (Chrome asks once to allow access to this device); for
+anyone else it can't reach any data. `Frontend/.vercelignore` keeps local files
+(`.venv`, `.env*`, build output) out of the upload.
+
 **Backend → pick one:**
 
 - *A long-running server (recommended).* Fly.io, Render, Railway or any Docker
@@ -234,4 +241,3 @@ image generator. Each was measured against the only question that matters here �
 *does this help someone practise creativity?* — and none of them passed.
 
 Streaks exist, stay secondary, and cost nothing when broken.
-

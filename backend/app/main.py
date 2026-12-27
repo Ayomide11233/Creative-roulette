@@ -51,6 +51,9 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    # Lets the hosted frontend (e.g. on Vercel) reach this API on localhost: Chrome asks first, and
+    # only origins in CORS_ORIGINS get a yes.
+    allow_private_network=True,
 )
 
 api = FastAPI(title=settings.app_name, docs_url="/docs")

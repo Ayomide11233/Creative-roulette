@@ -235,13 +235,3 @@ image generator. Each was measured against the only question that matters here â
 
 Streaks exist, stay secondary, and cost nothing when broken.
 
-## Next, in order
-
-1. Alembic migrations once the schema starts moving in production.
-2. Object-store uploads + MP4/GIF submissions.
-3. Optional encrypted saving of cloud AI keys (today they last one session).
-4. The inspiration library (references that provoke, never templates to copy).
-5. YAZO mode â€” a private catalog scoped to one creative world.
-
-Done since the first version: AI critique of finished work (scored out of 5,
-using the brief's own constraints as the rubric) and per-user AI settings.
